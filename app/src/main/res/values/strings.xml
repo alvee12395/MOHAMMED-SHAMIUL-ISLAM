@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">RoktoSheba</string>
+    <string name="app_tagline">Bangladesh Blood Donors &amp; Hospital Beds</string>
+    <string name="nav_donors">Donors</string>
+    <string name="nav_hospitals">Hospital Beds</string>
+    <string name="nav_profile">Profile</string>
+    <string name="sign_in_with_google">Sign in with Google</string>
+    <string name="sign_out">Sign out</string>
+    <string name="error_no_location_permission">Location permission denied. Showing results for your selected Bangladesh area.</string>
+    <string name="emergency_999">999</string>
+</resources>

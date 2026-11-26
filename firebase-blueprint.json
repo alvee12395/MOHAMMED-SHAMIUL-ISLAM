@@ -1,0 +1,431 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account preferences and profile metadata isolated per user.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the user."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's display name."
+        },
+        "email": {
+          "type": "string",
+          "description": "User's verified email address."
+        },
+        "preferredDivision": {
+          "type": "string",
+          "description": "User's selected Bangladesh division."
+        },
+        "preferredArea": {
+          "type": "string",
+          "description": "User's selected Bangladesh district or area."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": ["userId", "displayName", "preferredDivision", "preferredArea", "createdAt", "updatedAt"]
+    },
+    "BloodDonor": {
+      "title": "BloodDonor",
+      "description": "Publicly opted-in blood donor listing in Bangladesh.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the donor who owns this listing."
+        },
+        "donorName": {
+          "type": "string",
+          "description": "Display name of the donor."
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"],
+          "description": "ABO/Rh blood group."
+        },
+        "division": {
+          "type": "string",
+          "description": "Bangladesh division."
+        },
+        "district": {
+          "type": "string",
+          "description": "Bangladesh district."
+        },
+        "area": {
+          "type": "string",
+          "description": "Local area / thana."
+        },
+        "contactPhone": {
+          "type": "string",
+          "description": "Bangladeshi contact phone number volunteered for blood donation."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Approximate area latitude for proximity sorting."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Approximate area longitude for proximity sorting."
+        },
+        "available": {
+          "type": "boolean",
+          "description": "Whether the donor is currently available to donate."
+        },
+        "lastDonatedMonthsAgo": {
+          "type": "integer",
+          "description": "Number of months since last donation (0 means never or ready)."
+        },
+        "donationCount": {
+          "type": "integer",
+          "description": "Total completed blood donations."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note about availability hours or hospital proximity."
+        },
+        "country": {
+          "type": "string",
+          "description": "Fixed 'BD' country code for Bangladesh listings."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "donorName",
+        "bloodGroup",
+        "division",
+        "district",
+        "area",
+        "contactPhone",
+        "latitude",
+        "longitude",
+        "available",
+        "lastDonatedMonthsAgo",
+        "donationCount",
+        "country",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Hospital": {
+      "title": "Hospital",
+      "description": "Hospital facility in Bangladesh with live bed availability counts.",
+      "type": "object",
+      "properties": {
+        "submittedByUid": {
+          "type": "string",
+          "description": "UID of the user who registered or seeded the hospital entry."
+        },
+        "name": {
+          "type": "string",
+          "description": "Hospital name."
+        },
+        "hospitalType": {
+          "type": "string",
+          "enum": ["GOVERNMENT", "PRIVATE", "SPECIALIZED"],
+          "description": "Facility category."
+        },
+        "division": {
+          "type": "string",
+          "description": "Bangladesh division."
+        },
+        "district": {
+          "type": "string",
+          "description": "Bangladesh district."
+        },
+        "area": {
+          "type": "string",
+          "description": "Area or neighborhood."
+        },
+        "address": {
+          "type": "string",
+          "description": "Street address."
+        },
+        "hotline": {
+          "type": "string",
+          "description": "Hospital emergency or admission phone number."
+        },
+        "latitude": {
+          "type": "number",
+          "description": "Hospital latitude."
+        },
+        "longitude": {
+          "type": "number",
+          "description": "Hospital longitude."
+        },
+        "icuAvailable": {
+          "type": "integer",
+          "description": "Available ICU beds."
+        },
+        "icuTotal": {
+          "type": "integer",
+          "description": "Total ICU beds."
+        },
+        "ccuAvailable": {
+          "type": "integer",
+          "description": "Available CCU beds."
+        },
+        "ccuTotal": {
+          "type": "integer",
+          "description": "Total CCU beds."
+        },
+        "generalAvailable": {
+          "type": "integer",
+          "description": "Available general ward beds."
+        },
+        "generalTotal": {
+          "type": "integer",
+          "description": "Total general ward beds."
+        },
+        "cabinAvailable": {
+          "type": "integer",
+          "description": "Available private cabins."
+        },
+        "cabinTotal": {
+          "type": "integer",
+          "description": "Total private cabins."
+        },
+        "oxygenSupply": {
+          "type": "string",
+          "enum": ["AVAILABLE", "LIMITED", "OUT"],
+          "description": "Medical oxygen availability status."
+        },
+        "country": {
+          "type": "string",
+          "description": "Fixed 'BD' country code."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "submittedByUid",
+        "name",
+        "hospitalType",
+        "division",
+        "district",
+        "area",
+        "address",
+        "hotline",
+        "latitude",
+        "longitude",
+        "icuAvailable",
+        "icuTotal",
+        "ccuAvailable",
+        "ccuTotal",
+        "generalAvailable",
+        "generalTotal",
+        "cabinAvailable",
+        "cabinTotal",
+        "oxygenSupply",
+        "country",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BedReport": {
+      "title": "BedReport",
+      "description": "Community-verified live hospital bed count update report.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the reporter."
+        },
+        "hospitalId": {
+          "type": "string",
+          "description": "Document ID of the referenced hospital."
+        },
+        "hospitalName": {
+          "type": "string",
+          "description": "Hospital name at time of report."
+        },
+        "reporterName": {
+          "type": "string",
+          "description": "Name of the reporter."
+        },
+        "icuAvailable": {
+          "type": "integer",
+          "description": "Observed available ICU beds."
+        },
+        "ccuAvailable": {
+          "type": "integer",
+          "description": "Observed available CCU beds."
+        },
+        "generalAvailable": {
+          "type": "integer",
+          "description": "Observed available general ward beds."
+        },
+        "cabinAvailable": {
+          "type": "integer",
+          "description": "Observed available cabins."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional note from hospital reception or ward desk."
+        },
+        "country": {
+          "type": "string",
+          "description": "Fixed 'BD' country code."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "hospitalId",
+        "hospitalName",
+        "reporterName",
+        "icuAvailable",
+        "ccuAvailable",
+        "generalAvailable",
+        "cabinAvailable",
+        "country",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BloodRequest": {
+      "title": "BloodRequest",
+      "description": "Urgent blood donation request posted for a patient at a Bangladesh hospital.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the requester."
+        },
+        "patientLabel": {
+          "type": "string",
+          "description": "Short patient or case label (e.g., Emergency Surgery)."
+        },
+        "bloodGroup": {
+          "type": "string",
+          "enum": ["A+", "A-", "B+", "B-", "O+", "O-", "AB+", "AB-"],
+          "description": "Required blood group."
+        },
+        "bagsNeeded": {
+          "type": "integer",
+          "description": "Number of blood bags required (1-10)."
+        },
+        "hospitalName": {
+          "type": "string",
+          "description": "Hospital name where blood is needed."
+        },
+        "division": {
+          "type": "string",
+          "description": "Bangladesh division."
+        },
+        "area": {
+          "type": "string",
+          "description": "Area / city."
+        },
+        "urgency": {
+          "type": "string",
+          "enum": ["CRITICAL", "URGENT", "SCHEDULED"],
+          "description": "Urgency level."
+        },
+        "contactPhone": {
+          "type": "string",
+          "description": "Requester phone number."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["OPEN", "FULFILLED"],
+          "description": "Request status."
+        },
+        "note": {
+          "type": "string",
+          "description": "Optional ward or donor instructions."
+        },
+        "country": {
+          "type": "string",
+          "description": "Fixed 'BD' country code."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "patientLabel",
+        "bloodGroup",
+        "bagsNeeded",
+        "hospitalName",
+        "division",
+        "area",
+        "urgency",
+        "contactPhone",
+        "status",
+        "country",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account preferences isolated per authenticated user."
+    },
+    "/blood_donors/{donorId}": {
+      "schema": { "$ref": "#/entities/BloodDonor" },
+      "description": "Blood donor directory across Bangladesh with per-owner writes and active donor reads."
+    },
+    "/hospitals/{hospitalId}": {
+      "schema": { "$ref": "#/entities/Hospital" },
+      "description": "Bangladesh hospitals with ICU, CCU, general, and cabin bed counts."
+    },
+    "/bed_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/BedReport" },
+      "description": "Live community bed availability reports linked to hospitals."
+    },
+    "/blood_requests/{requestId}": {
+      "schema": { "$ref": "#/entities/BloodRequest" },
+      "description": "Urgent blood requests posted by patients and families."
+    }
+  }
+}
